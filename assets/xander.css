@@ -1,4 +1,5 @@
-/* X.A.N.D.E.R.'s public site. One sheet, no scripts, no web requests beyond this site.
+/* X.A.N.D.E.R.'s public site. One sheet, no web requests beyond this site. One script, on one page: the Feedback & love
+   page's feedback.js, which talks only to X.A.N.D.E.R.'s web desk.
    The page walks once around the octagon: each of the eight sections wears one side's light, in order. */
 
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -251,6 +252,72 @@ td code { overflow-wrap: break-word; }
 .lost p { color: var(--mist); max-width: 32rem; margin: 0 auto 1.5rem; }
 .lost .actions { justify-content: center; }
 
+/* ── Feedback & love: the web desk ───────────────────────────────────────── */
+/* One step shows at a time. Without a script only the "not open yet" note shows; with one, feedback.js picks. */
+.fb-step { display: none; }
+.js .fb-step.on, html:not(.js) .fb-step.fb-off { display: block; }
+.fb { padding-block: clamp(2rem, 5vw, 3.5rem) 4rem; }
+.fb-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.card { background: rgba(17, 18, 58, .82); border: 1px solid rgba(198, 194, 236, .2); border-top: 3px solid var(--hue); border-radius: 6px 6px 14px 14px; padding: clamp(1.1rem, 3vw, 1.8rem); margin: 0 0 1.25rem; }
+.card > :last-child, .card > p:has(+ noscript:last-child) { margin-bottom: 0; }
+.card h3 { font: 600 clamp(1.4rem, 2.6vw, 1.8rem)/1.2 var(--serif); margin: .4rem 0 .6rem; }
+.eyebrow { margin: 0; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--hue); }
+.fb-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .9rem 1rem; margin-bottom: 1rem; }
+.fb-row .field { margin-bottom: 0; }
+.grow { flex: 1 1 16rem; }
+.field { display: block; margin: 0 0 1.1rem; }
+.field > span { display: block; margin-bottom: .35rem; font-weight: 700; color: var(--star); }
+.field input, .field textarea, .field select {
+  display: block; width: 100%; min-height: 48px; padding: .7rem .9rem; border-radius: 10px;
+  font: inherit; color: var(--star); background: var(--night-2); border: 1px solid rgba(198, 194, 236, .38);
+}
+.field textarea { resize: vertical; min-height: 9rem; line-height: 1.5; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--hue); }
+button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+button.btn-ghost { background: transparent; border: 1px solid rgba(198, 194, 236, .45); }
+button.btn:disabled { opacity: .6; cursor: progress; }
+.btn-small { min-height: 40px; padding: .45rem .95rem; font-size: .95rem; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.form-msg { min-height: 1.5em; margin: .6rem 0 0; color: var(--mist); }
+.form-msg:empty { min-height: 0; margin: 0; }
+.form-msg.bad { color: #ffb3c6; }
+.choices { border: 0; padding: 0; margin: 0 0 1.2rem; min-width: 0; }
+.choices legend { padding: 0; margin-bottom: .5rem; font-weight: 700; }
+.choice-list { display: grid; gap: .6rem; }
+.choice-list.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choice { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem .95rem; border: 1px solid rgba(198, 194, 236, .28); border-radius: 10px; cursor: pointer; background: rgba(10, 11, 36, .5); }
+.choice:hover { border-color: rgba(198, 194, 236, .55); }
+.choice:has(input:checked) { border-color: var(--hue); box-shadow: inset 0 0 0 1px var(--hue); background: color-mix(in srgb, var(--hue) 10%, transparent); }
+.choice input { margin: .3rem 0 0; accent-color: var(--hue); width: 1.1rem; height: 1.1rem; flex: none; }
+.choice b { display: block; font-family: var(--serif); font-size: 1.08rem; }
+.choice small { display: block; color: var(--mist); font-size: .92rem; line-height: 1.4; }
+.who-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1rem; color: var(--mist); }
+.who-bar b { color: var(--star); overflow-wrap: anywhere; }
+.tabs { display: flex; gap: .4rem; margin-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: .6rem .9rem; font: inherit; font-weight: 700; color: var(--mist); cursor: pointer; min-height: 44px; }
+.tabs button[aria-selected="true"] { color: var(--star); border-bottom-color: var(--hue); }
+.tickets .card { padding: 0; }
+.ticket summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; padding: 1rem 1.2rem; cursor: pointer; }
+.ticket summary b { font-family: var(--serif); font-size: 1.1rem; flex: 1 1 12rem; }
+.ticket .tid { font: 600 .9rem/1.2 var(--mono); color: var(--hue); }
+.ticket .when { color: var(--dim); font-size: .9rem; }
+.st { font-size: .82rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; border: 1px solid rgba(198, 194, 236, .4); color: var(--mist); }
+.st-claimed, .st-in-progress { border-color: var(--sun); color: var(--sun); }
+.st-resolved { border-color: var(--leaf); color: var(--leaf); }
+.thread { padding: 0 1.2rem 1rem; border-top: 1px solid var(--rule); }
+.msg { margin-top: 1rem; padding: .7rem .9rem; border-radius: 4px 12px 12px 4px; border-left: 3px solid var(--sky); background: rgba(10, 11, 36, .55); }
+.msg.you { border-left-color: var(--hue); }
+.msg .from { display: block; font-size: .85rem; font-weight: 700; color: var(--dim); margin-bottom: .25rem; }
+.msg p, .msg ul { margin: 0 0 .5rem; }
+.msg > :last-child { margin-bottom: 0; }
+.reply-form { padding: 0 1.2rem 1.2rem; }
+.fb-crisis { --hue: var(--leaf); }
+.fb-crisis ul { padding-left: 1.2rem; }
+.fb-crisis:focus { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.fb-aside h2 { font: 600 1.45rem/1.2 var(--serif); margin: 0 0 1rem; }
+.fb-aside h2 ~ h2 { margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.fb-aside .steps > li { margin-bottom: 1.1rem; }
+
 /* ── narrow screens ──────────────────────────────────────────────────────── */
 @media (max-width: 60rem) {
   .hero { grid-template-columns: minmax(0, 1fr); }
@@ -260,6 +327,7 @@ td code { overflow-wrap: break-word; }
   .sec-head::before { left: -2rem; top: -4rem; width: calc(100% + 2rem); height: 18rem; }
   .foot-grid { grid-template-columns: auto minmax(0, 1fr); }
   .foot-grid > :nth-child(3) { grid-column: 2; }
+  .fb-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
   .pair, .lib, .more { grid-template-columns: minmax(0, 1fr); }
@@ -268,6 +336,8 @@ td code { overflow-wrap: break-word; }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .foot-grid > :nth-child(3) { grid-column: auto; }
   .nav { gap: .1rem .9rem; font-size: .95rem; }
+  .choice-list.two { grid-template-columns: minmax(0, 1fr); }
+  .fb-row > .btn { width: 100%; justify-content: center; }
   .sec-head::after { left: auto; right: 0; top: -2.5rem; width: 12rem; height: 12rem; }
   .table-wrap.is-stack { overflow: visible; border: 0; border-radius: 0; }
   table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
